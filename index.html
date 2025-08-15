@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorando os Biomas Brasileiros</title>
+    <!-- Inclui Tailwind CSS para estilos modernos e responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4; /* Cor de fundo suave */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+        /* Estilos personalizados para o contêiner principal */
+        .container {
+            background-color: #ffffff;
+            border-radius: 1.5rem; /* Cantos mais arredondados */
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+        }
+        /* Estilos para o dropdown */
+        select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3e%3cpath d='M7 7l3-3 3 3m0 6l-3 3-3-3' stroke='%234B5563' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.5em 1.5em;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        /* Estilos para os títulos das seções */
+        h2 {
+            border-bottom: 2px solid #a7f3d0; /* Cor verde para destaque */
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-green-50">
+    <div class="container p-6 md:p-8 lg:p-10">
+        <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-green-700 mb-6">
+            Explorando os Biomas Brasileiros 🌳
+        </h1>
+        <p class="text-center text-gray-700 mb-8 text-lg">
+            Selecione um bioma para aprender mais sobre ele!
+        </p>
+
+        <!-- Dropdown para selecionar o bioma -->
+        <div class="mb-8 flex justify-center">
+            <select id="biomeSelector" class="block w-full max-w-sm p-3 border border-green-300 rounded-lg shadow-sm focus:ring-green-500 focus:border-green-500 text-gray-800 text-lg">
+                <option value="">Escolha um Bioma</option>
+                <!-- As opções serão populadas via JavaScript -->
+            </select>
+        </div>
+
+        <!-- Área de exibição das informações do bioma -->
+        <div id="biomeDisplay" class="bg-green-50 p-6 rounded-xl shadow-inner hidden">
+            <h2 id="biomeName" class="text-2xl md:text-3xl font-bold text-green-800 mb-4 text-center"></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div class="md:order-2">
+                    <img id="biomeImage" src="" alt="Imagem do Bioma" class="w-full h-auto rounded-lg shadow-md object-cover">
+                </div>
+                <div class="md:order-1">
+                    <p id="biomeDescription" class="text-gray-700 text-md leading-relaxed mb-4"></p>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-green-700 mb-2 flex items-center"><span class="mr-2">🌱</span>Características:</h3>
+                            <p id="biomeCharacteristics" class="text-gray-600 text-sm"></p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-green-700 mb-2 flex items-center"><span class="mr-2">🌿</span>Flora (Plantas):</h3>
+                            <p id="biomeFlora" class="text-gray-600 text-sm"></p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-green-700 mb-2 flex items-center"><span class="mr-2">🐾</span>Fauna (Animais):</h3>
+                            <p id="biomeFauna" class="text-gray-600 text-sm"></p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-green-700 mb-2 flex items-center"><span class="mr-2">⚠️</span>Principais Ameaças:</h3>
+                            <p id="biomeThreats" class="text-gray-600 text-sm"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados dos biomas brasileiros
+        const biomesData = [
+            {
+                id: "amazonia",
+                name: "Amazônia",
+                description: "A Amazônia é a maior floresta tropical do mundo, abrangendo nove países na América do Sul, com a maior parte localizada no Brasil. É um ecossistema de biodiversidade incomparável e desempenha um papel crucial na regulação do clima global.",
+                characteristics: "Clima quente e úmido; alta pluviosidade; densa vegetação com árvores de grande porte; rios volumosos (como o Rio Amazonas).",
+                flora: "Vitória-régia, seringueira, castanheira-do-pará, orquídeas, palmeiras diversas.",
+                fauna: "Onça-pintada, boto-cor-de-rosa, arara-azul, macaco-prego, tucano, diversas espécies de peixes e insetos.",
+                threats: "Desmatamento, queimadas, mineração ilegal, expansão da agropecuária, construção de hidrelétricas.",
+                image: "https://placehold.co/600x400/34D399/FFFFFF?text=Amaz%C3%B4nia"
+            },
+            {
+                id: "mata-atlantica",
+                name: "Mata Atlântica",
+                description: "Originalmente, a Mata Atlântica se estendia por grande parte da costa brasileira. Apesar da intensa devastação histórica, ainda é um dos biomas mais ricos em biodiversidade e endemismo do planeta.",
+                characteristics: "Clima tropical úmido; vegetação densa e heterogênea, com árvores de médio e grande porte; proximidade com o oceano.",
+                flora: "Pau-brasil, jequitibá-rosa, bromélias, palmeiras, samambaias.",
+                fauna: "Mico-leão-dourado, tamanduá-bandeira, jaguatirica, tucano-de-bico-preto, preá.",
+                threats: "Urbanização, expansão agrícola e industrial, poluição, caça e tráfico de animais.",
+                image: "https://placehold.co/600x400/10B981/FFFFFF?text=Mata+Atl%C3%A2ntica"
+            },
+            {
+                id: "cerrado",
+                name: "Cerrado",
+                description: "O Cerrado é a savana mais rica em biodiversidade do mundo, conhecido como o 'berço das águas' por abrigar importantes nascentes de rios brasileiros. Suas árvores de troncos retorcidos e casca grossa são uma adaptação ao fogo.",
+                characteristics: "Clima tropical sazonal (estação seca e estação chuvosa bem definidas); vegetação campestre com árvores e arbustos esparsos, muitas vezes retorcidos; solos ácidos.",
+                flora: "Ipê, pequizeiro, barbatimão, capim-dourado.",
+                fauna: "Lobo-guará, tamanduá-bandeira, ema, seriema, veado-catingueiro.",
+                threats: "Expansão da agropecuária (soja e gado), queimadas descontroladas, mineração, desmatamento.",
+                image: "https://placehold.co/600x400/059669/FFFFFF?text=Cerrado"
+            },
+            {
+                id: "caatinga",
+                name: "Caatinga",
+                description: "A Caatinga é o único bioma exclusivamente brasileiro, caracterizado por sua vegetação adaptada à escassez de água. O nome 'Caatinga' significa 'mata branca' em tupi, referindo-se à paisagem seca.",
+                characteristics: "Clima semiárido; longos períodos de seca; vegetação arbustiva e arbórea espinhosa, muitas vezes caducifólia (perde as folhas na seca); presença de cactos.",
+                flora: "Mandacaru, xique-xique, juazeiro, umbuzeiro, caroá.",
+                fauna: "Gambá, veado-catingueiro, tatu-bola, calango, ararinha-azul.",
+                threats: "Desertificação, desmatamento para lenha e carvão, pastoreio excessivo, salinização do solo.",
+                image: "https://placehold.co/600x400/047857/FFFFFF?text=Caatinga"
+            },
+            {
+                id: "pampa",
+                name: "Pampa",
+                description: "Localizado no sul do Brasil, o Pampa é caracterizado por vastas formações campestres, com colinas suaves e vegetação rasteira. É um bioma de grande importância para a agropecuária e possui alta biodiversidade de gramíneas.",
+                characteristics: "Clima subtropical; quatro estações bem definidas; predominância de campos e pastagens naturais; rios e arroios.",
+                flora: "Gramíneas, leguminosas, cactáceas pequenas, arbustos esparsos.",
+                fauna: "Veado-campeiro, capivara, ema, perdiz, zorrilho.",
+                threats: "Monocultura (soja, arroz), uso excessivo de agrotóxicos, erosão do solo, perda de habitat natural.",
+                image: "https://placehold.co/600x400/065F46/FFFFFF?text=Pampa"
+            },
+            {
+                id: "pantanal",
+                name: "Pantanal",
+                description: "O Pantanal é a maior área úmida contínua do mundo e um dos ecossistemas mais ricos em biodiversidade aquática e terrestre. Suas planícies são inundadas anualmente, criando um cenário dinâmico de cheias e secas.",
+                characteristics: "Clima tropical; marcado por ciclos de cheia e seca; paisagem de planícies alagáveis, savanas e áreas de floresta; grande quantidade de rios e lagoas.",
+                flora: "Vitória-régia, aguapé, ipê-amarelo, figueira, buriti.",
+                fauna: "Onça-pintada, jacaré, capivara, tuiuiú, arara-azul, sucuri.",
+                threats: "Pesca predatória, caça ilegal, agrotóxicos, construção de hidrelétricas, desmatamento no planalto.",
+                image: "https://placehold.co/600x400/022C22/FFFFFF?text=Pantanal"
+            }
+        ];
+
+        // Referências aos elementos HTML
+        const biomeSelector = document.getElementById('biomeSelector');
+        const biomeDisplay = document.getElementById('biomeDisplay');
+        const biomeName = document.getElementById('biomeName');
+        const biomeDescription = document.getElementById('biomeDescription');
+        const biomeCharacteristics = document.getElementById('biomeCharacteristics');
+        const biomeFlora = document.getElementById('biomeFlora');
+        const biomeFauna = document.getElementById('biomeFauna');
+        const biomeThreats = document.getElementById('biomeThreats');
+        const biomeImage = document.getElementById('biomeImage');
+
+        /**
+         * Popula o dropdown com as opções de biomas.
+         */
+        function populateBiomeSelector() {
+            biomesData.forEach(biome => {
+                const option = document.createElement('option');
+                option.value = biome.id;
+                option.textContent = biome.name;
+                biomeSelector.appendChild(option);
+            });
+        }
+
+        /**
+         * Exibe as informações do bioma selecionado.
+         * @param {string} biomeId - O ID do bioma a ser exibido.
+         */
+        function displayBiome(biomeId) {
+            const selectedBiome = biomesData.find(biome => biome.id === biomeId);
+
+            if (selectedBiome) {
+                // Preenche os elementos com as informações do bioma
+                biomeName.textContent = selectedBiome.name;
+                biomeDescription.textContent = selectedBiome.description;
+                biomeCharacteristics.textContent = selectedBiome.characteristics;
+                biomeFlora.textContent = selectedBiome.flora;
+                biomeFauna.textContent = selectedBiome.fauna;
+                biomeThreats.textContent = selectedBiome.threats;
+                biomeImage.src = selectedBiome.image;
+                biomeImage.alt = `Imagem do Bioma ${selectedBiome.name}`;
+
+                // Remove a classe 'hidden' para exibir a área de display
+                biomeDisplay.classList.remove('hidden');
+            } else {
+                // Se nenhum bioma for selecionado ou o ID for inválido, esconde a área de display
+                biomeDisplay.classList.add('hidden');
+            }
+        }
+
+        // Adiciona um ouvinte de evento para o dropdown
+        biomeSelector.addEventListener('change', (event) => {
+            const selectedBiomeId = event.target.value;
+            displayBiome(selectedBiomeId);
+        });
+
+        // Chama a função para popular o dropdown quando a página carregar
+        document.addEventListener('DOMContentLoaded', populateBiomeSelector);
+    </script>
+</body>
+</html>
